@@ -108,8 +108,9 @@ class redpitaya:
         if not self.connection_status: return False
         id = self.get_id()
         if not self.connection_status: return False
-        if id.upper().find('REDPITAYA')<0:
+        if id is None or id.upper().find('REDPITAYA')<0:
             self.log('ERROR! This is not the expected device: %s' % id)
+            self.connection_status = False
             return False
         return True        
 
