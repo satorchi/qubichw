@@ -674,10 +674,18 @@ class redpitaya:
             chunksize = default_setting['acquisition_chunksize']
         start_tstamp = utcnow().timestamp()
         sample_period = self.get_sample_period()
+        pausetime = self.default_setting['response_delay']
+
+        cmd = 'ACQ:UNLOCK:CH%1i' % ch
+        self.send_command(cmd)
+        sleep(pausetime)
+
+        cmd = 'ACQ:START:CH%1i' % ch
+        self.send_command(cmd)
+        sleep(pausetime)
         
         cmd = 'ACQ:SOUR%1i:DATA?' % ch
         self.send_command(cmd)
-        pausetime = self.default_setting['response_delay']
         sleep(sample_period+pausetime)
 
         acq_list = []
