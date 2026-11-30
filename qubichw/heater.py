@@ -15,7 +15,7 @@ import datetime as dt
 
 # the numato relay for switching on/off
 from qubichw.relay import relay as numato_relay
-from qubichk.utilities import get_myip
+from qubichk.utilities import get_myip, printmsg, assign_logfile
 from satorchipy.datefunctions import utcnow
 
 class heater():
@@ -54,6 +54,7 @@ class heater():
         create the heater object
         '''
         self.verbosity_threshold = verbosity
+        self.logfile = assign_logfile('heater.log')
         self.relay = numato_relay()
         
         return
@@ -63,10 +64,7 @@ class heater():
         print to screen if sufficiently verbose
         '''
         if verbosity>self.verbosity_threshold: return
-        date_fmt = '%Y-%m-%d %H:%M:%S.%f'
-        now = utcnow()
-        full_msg = '%s|HEATER| %s' % (utcnow().strftime(date_fmt),msg)
-        print(full_msg)
+        printmsg(msg,'HEATER',logfile=self.logfile)
         return
 
     def init_socket(self):
