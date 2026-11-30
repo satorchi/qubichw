@@ -23,7 +23,7 @@ if os.uname().machine.find('arm')>=0:
     import smbus
 import datetime as dt
 import numpy as np
-from qubichk.utilities import get_myip, get_receiver_list
+from qubichk.utilities import get_myip, get_receiver_list, printmsg, assign_logfile
 from satorchipy.datefunctions import utcnow
 
 # 4 sensors in the calsource box
@@ -94,6 +94,8 @@ class MCP9808:
                  Kd=None,
                  verbosity=0
                  ):
+        self.logfile = assign_logfile('MCP98088.log')
+        
         if acquisition_rate is None:
             self.acquisition_rate = 4
         else:
@@ -142,7 +144,7 @@ class MCP9808:
         print a statement if we are sufficiently verbose
         '''
         if verbosity>self.verbosity_threshold: return
-        print('%s|MCP9808|%s' % (utcnow().strftime('%Y-%m-%d %H:%M:%S'),msg))
+        printmsg(msg,'|MCP9808',logfile=self.logfile)
         return
                  
     def read_temperatures(self):
