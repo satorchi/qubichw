@@ -43,7 +43,7 @@ class relay:
     
     def  __init__(self,port=None,idVendor=0x2a19,idProduct=0x0c03,devices=None,verbosity=None):
         if verbosity is not None: self.verbosity = verbosity
-        self.logfile = asssign_logfile('relay.log')
+        self.logfile = assign_logfile('relay.log')
         self.instrument = None
         self.idVendor = idVendor
         self.idProduct = idProduct
