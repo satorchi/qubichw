@@ -20,7 +20,7 @@ if os.uname().machine.find('arm')>=0:
 
 from glob import glob
 import datetime as dt
-from qubichk.utilities import shellcommand
+from qubichk.utilities import shellcommand, printmsg, assign_logfile
 from satorchipy.datefunctions import utcnow
 
 device_address = {}
@@ -43,6 +43,7 @@ class relay:
     
     def  __init__(self,port=None,idVendor=0x2a19,idProduct=0x0c03,devices=None,verbosity=None):
         if verbosity is not None: self.verbosity = verbosity
+        self.logfile = asssign_logfile('relay.log')
         self.instrument = None
         self.idVendor = idVendor
         self.idProduct = idProduct
@@ -73,13 +74,7 @@ class relay:
         log message to screen and to a file
         '''
         if verbosity > self.verbosity: return
-        
-        filename = 'relay.log'
-        h = open(filename,'a')
-        full_msg = '%s|RELAY| %s' % (utcnow().strftime(self.date_fmt),msg)
-        h.write(full_msg+'\n')
-        h.close()
-        print(full_msg)
+        printmsg(msg,'RELAY',logfile=self.logfile)
         return
 
     def init_port(self,port=None):

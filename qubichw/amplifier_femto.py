@@ -18,6 +18,7 @@ if os.uname().machine.find('arm')>=0:
     import RPi.GPIO as gpio
 
 from satorchipy.datefunctions import utcnow
+from qubichk.utilities import printmsg, assign_logfile
 
 default_setting = {}
 default_setting['gain'] = 20
@@ -35,6 +36,7 @@ class amplifier:
         initialization of the amplifier object
         '''
         if verbosity is not None: self.verbosity = verbosity
+        self.logfile = assign_logfile('amplifier_command.log')
         self.date_fmt = '%Y-%m-%d %H:%M:%S.%f'
         self.creation = utcnow()
         self.creation_str = self.creation.strftime('%Y-%m-%d %H:%M:%S')
@@ -55,13 +57,7 @@ class amplifier:
         log message to screen and to a file
         '''
         if verbosity > self.verbosity: return
-        
-        filename = 'amplifier_command.log'
-        h = open(filename,'a')
-        fullmsg = '%s: FEMTO - %s' % (utcnow().strftime(self.date_fmt),msg) 
-        h.write(fullmsg+'\n')
-        h.close()
-        print(fullmsg)
+        printmsg(msg,'FEMTO',logfile=self.logfile)
         return
 
     def init(self,port=None):
