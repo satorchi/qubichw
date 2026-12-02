@@ -126,7 +126,7 @@ class relay:
                     return tty
 
         if not gotit:
-            self.log('ERROR! Did not find a valid device.  find_port argument: %s' % (','.join(ttys)),verbosity=2)
+            self.log('ERROR! Did not find a valid device.  find_port argument: %s' % (','.join(ttys)),verbosity=1)
             return None
 
         print('Unreachable code')
@@ -175,6 +175,14 @@ class relay:
         '''
         ans = self.send_command('relay readall')
         if ans is None or ans=='QUIT': return ans
+
+        # try once more if necessary
+        if ans=='':
+            ans = self.send_command('relay readall')
+        if ans is None or ans=='QUIT': return ans
+        if ans=='':
+            self.log('Error! empty response')
+            return ans
         
         lines = ans.split('\n')
         try:
