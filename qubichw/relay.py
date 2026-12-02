@@ -12,8 +12,8 @@ control the Numato relay for power supply
 ref: Numato-16-Channel-USB Relay-Module.pdf
 https://numato.com/docs/16-channel-usb-relay-module/
 '''
-import sys,os,re
-
+import os,re
+from time import sleep
 # serial is only required for the manager on the raspberry pi
 if os.uname().machine.find('arm')>=0:
     import serial
@@ -174,10 +174,9 @@ class relay:
         get the current state of the relay on/off
         '''
         ans = self.send_command('relay readall')
-        if ans is None or ans=='QUIT': return ans
-
         # try once more if necessary
         if ans=='':
+            sleep(0.1)
             ans = self.send_command('relay readall')
         if ans is None or ans=='QUIT': return ans
         if ans=='':
