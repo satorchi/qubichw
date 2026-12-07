@@ -748,7 +748,7 @@ def park_frontend(self):
     self.printmsg('frontend parked')
     return
 
-def do_skydip(self,Voffset=None,Tbath=None,azstep=None,azmin=None,azmax=None,elmin=None,elmax=None,comment=None,velocity=None,ndips=None):
+def do_skydip(self,Voffset=None,Tbath=None,azstep=None,azmin=None,azmax=None,elmin=None,elmax=None,comment=None,velocity=None,ndips=None,title=None):
     '''
     do the skydip sequence
     '''
@@ -757,7 +757,10 @@ def do_skydip(self,Voffset=None,Tbath=None,azstep=None,azmin=None,azmax=None,elm
     #####################################
     # defaults    
     if comment is None: comment = 'Sky Dip sequence sent by pystudio'
-    dataset_name = 'SkyDip'
+    if title is None:
+        dataset_name = 'SkyDip'
+    else:
+        dataset_name = 'SkyDip_%s' % title
 
     
     #####################################

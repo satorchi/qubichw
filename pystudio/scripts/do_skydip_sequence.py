@@ -48,7 +48,8 @@ def cli():
                                Tbath=options['Tbath'],
                                comment=options['comment'],
                                velocity=options['velocity'],
-                               ndips=options['ndips']
+                               ndips=options['ndips'],
+                               title=options['title']
                                )
 
     ack = dispatcher.unsubscribe()
