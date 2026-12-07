@@ -103,6 +103,7 @@ class relay:
         '''
         if self.s is None: return
         self.s.close()
+        self.s = None
         return
     
     def find_port(self):
